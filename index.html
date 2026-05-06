@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>English Quest - 中2英語学習ポータル</title>
+  <meta name="description" content="中学2年生英語の自学習ポータル。文法動画、教科書本文、音読チャレンジでレベルアップしよう！">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+
+  <!-- ===== Welcome Modal ===== -->
+  <div id="welcome-modal" class="modal-overlay hidden">
+    <div class="modal-card welcome-card">
+      <div class="welcome-icon">🚀</div>
+      <h1 class="welcome-title">English Quest</h1>
+      <p class="welcome-subtitle">中2英語 学習アドベンチャーへようこそ！</p>
+      <div class="welcome-form">
+        <label for="nickname-input" class="welcome-label">ニックネームを入力してね</label>
+        <input type="text" id="nickname-input" class="welcome-input" placeholder="例: たろう" maxlength="10" autocomplete="off">
+        <button id="start-btn" class="btn btn-primary btn-lg" disabled>冒険をはじめる！</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Level Up Modal ===== -->
+  <div id="levelup-modal" class="modal-overlay hidden">
+    <div class="modal-card levelup-card">
+      <div class="levelup-icon">⬆️</div>
+      <h2 class="levelup-title">LEVEL UP!</h2>
+      <p class="levelup-level" id="levelup-level-text">Lv. 2</p>
+      <p class="levelup-message">すごい！レベルアップしたよ！🎉</p>
+      <button class="btn btn-primary" onclick="document.getElementById('levelup-modal').classList.add('hidden')">OK!</button>
+    </div>
+  </div>
+
+  <!-- ===== Audio Recorder Modal ===== -->
+  <div id="audio-modal" class="modal-overlay hidden">
+    <div class="modal-card audio-card">
+      <button class="modal-close" id="audio-close-btn">&times;</button>
+      <h2 class="audio-title">🎤 音読チャレンジ</h2>
+      <p class="audio-part-label" id="audio-part-label"></p>
+
+      <div class="audio-reading-area hidden" id="audio-reading-area" style="margin-bottom: 16px;">
+        <button class="btn btn-secondary btn-sm" id="audio-model-btn" style="margin-bottom: 8px; width: 100%;">🔊 お手本を聴く</button>
+        <div class="reading-text-box" id="reading-text-box" style="background: white; border: 1px solid var(--border-color); border-radius: 8px; padding: 12px; font-family: var(--font-en); font-size: 16px; line-height: 1.6; max-height: 150px; overflow-y: auto;">
+          <!-- Text spans injected here -->
+        </div>
+      </div>
+      <div class="audio-visualizer" id="audio-visualizer">
+        <canvas id="audio-canvas" width="280" height="80"></canvas>
+      </div>
+      <div class="audio-timer" id="audio-timer">00:00</div>
+      <div class="audio-controls">
+        <button class="btn-record" id="record-btn" title="録音開始">
+          <span class="record-icon">●</span>
+        </button>
+        <button class="btn-stop hidden" id="stop-btn" title="停止">
+          <span class="stop-icon">■</span>
+        </button>
+      </div>
+      <div class="audio-playback hidden" id="audio-playback">
+        <audio id="audio-player" controls></audio>
+        <div class="audio-actions">
+          <button class="btn btn-secondary" id="audio-retry-btn">もう一度録音</button>
+          <button class="btn btn-primary" id="audio-submit-btn">📤 先生に提出する</button>
+        </div>
+        <div id="audio-upload-status" class="audio-hint" style="margin-top: 8px;"></div>
+        <p class="audio-hint" id="audio-hint-text">ボタンを押すと、録音した音声が直接提出されます。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Quiz Modal ===== -->
+  <div id="quiz-modal" class="modal-overlay hidden">
+    <div class="modal-card quiz-card" style="max-width: 500px;">
+      <button class="modal-close" id="quiz-close-btn">&times;</button>
+      <div class="quiz-header">
+        <h2 class="quiz-title">⚔️ ドリルに挑戦！</h2>
+        <div class="quiz-progress-bar-container">
+          <div class="quiz-progress-bar" id="quiz-progress-bar" style="width: 0%"></div>
+        </div>
+        <p class="quiz-status" id="quiz-status">レベル選択</p>
+      </div>
+
+      <div class="quiz-content" id="quiz-content">
+        <p class="quiz-question" id="quiz-question">挑戦するレベルを選んでください</p>
+
+        <!-- Choice / Fill / Translate area will be injected here -->
+        <div class="quiz-interactive-area" id="quiz-interactive-area"></div>
+
+        <div class="quiz-feedback hidden" id="quiz-feedback">
+          <div class="quiz-feedback-icon" id="quiz-feedback-icon">⭕</div>
+          <div class="quiz-feedback-text" id="quiz-feedback-text">正解！</div>
+        </div>
+      </div>
+
+      <div class="quiz-footer">
+        <button class="btn btn-primary btn-lg" id="quiz-next-btn" style="width: 100%;" disabled>チェック</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Header ===== -->
+  <header id="app-header" class="app-header">
+    <div class="header-inner">
+      <div class="header-left">
+        <button id="back-btn" class="back-btn hidden" aria-label="戻る">←</button>
+        <h1 class="header-logo" id="header-title">English Quest</h1>
+      </div>
+      <div class="header-right">
+        <div class="streak-badge" id="streak-badge" title="連続学習日数">
+          <span class="streak-fire">🔥</span>
+          <span class="streak-count" id="streak-count">0</span>
+        </div>
+        <div class="xp-section">
+          <div class="level-badge" id="level-badge">Lv.1</div>
+          <div class="xp-bar-container">
+            <div class="xp-bar" id="xp-bar" style="width: 0%"></div>
+          </div>
+          <span class="xp-text" id="xp-text">0 XP</span>
+        </div>
+        <div class="user-avatar" id="user-avatar" title="">
+          <span id="avatar-letter">?</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== Main Content ===== -->
+  <main id="app-content" class="app-content">
+    <!-- Dynamic content rendered by JS -->
+    <div class="loading-spinner" id="loading">
+      <div class="spinner"></div>
+      <p>Loading...</p>
+    </div>
+  </main>
+
+  <!-- ===== Confetti Canvas ===== -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- ===== Scripts ===== -->
+  <!-- 共通処理 (Progress管理) -->
+  <script src="js/common.js?v=4"></script>
+  <!-- コンポーネント -->
+  <script src="js/components/confetti.js"></script>
+  <script src="js/components/offline-queue.js?v=4"></script>
+  <script src="js/components/audio.js?v=4"></script>
+  <script src="js/components/feedback-system.js?v=4"></script>
+  <script src="js/components/quiz-data.js"></script>
+  <script src="js/components/quiz.js"></script>
+  <script src="js/components/data.js?v=4"></script>
+  <script src="js/components/app.js?v=4"></script>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>デイリーミッション - English Quest</title>
+  <meta name="description" content="毎日3つのミッションをクリアしてポイントをゲットしよう！">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/common.css">
+  <link rel="stylesheet" href="../css/components.css">
+</head>
+<body class="mission-page">
+
+  <!-- ===== Celebration Overlay ===== -->
+  <div id="mission-celebration" class="mission-celebration hidden">
+    <div class="celebration-card">
+      <div class="celebration-emoji">🎉</div>
+      <h2 class="celebration-title">Today's Mission<br>Complete！</h2>
+      <p class="celebration-pts">+30 pt</p>
+      <p class="celebration-sub">すごい！今日の3つのミッションをすべてクリアしたよ！</p>
+    </div>
+  </div>
+
+  <!-- ===== CSS Confetti Container ===== -->
+  <div id="confetti-container"></div>
+
+  <!-- ===== Header ===== -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="header-left">
+        <a href="../index.html" class="back-btn" aria-label="トップへ戻る">←</a>
+        <h1 class="header-logo">English Quest</h1>
+      </div>
+      <div class="header-right">
+        <div class="mission-xp-display" style="margin-bottom:0; border-color: rgba(255,255,255,0.4); background: rgba(255,255,255,0.15); color: white;">
+          <span>⭐</span>
+          <span id="current-xp">0 pt</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== Main Content ===== -->
+  <main>
+    <div class="mission-container">
+
+      <!-- Page Header -->
+      <div class="mission-page-header">
+        <div class="mission-page-icon">📋</div>
+        <h2 class="mission-page-title">デイリーミッション</h2>
+        <p class="mission-date" id="mission-date"></p>
+      </div>
+
+      <!-- Progress -->
+      <div class="mission-progress-wrap">
+        <div class="mission-progress-bar" id="mission-progress-bar" style="width: 0%"></div>
+      </div>
+      <p class="mission-progress-label" id="mission-progress-label">0 / 3 完了</p>
+
+      <!-- Mission Cards (JS で描画) -->
+      <div id="mission-cards"></div>
+
+      <!-- All Done Banner (全完了済みのときのみ表示) -->
+      <div id="all-done-msg" class="all-done-banner hidden">
+        ✅ 今日のミッションはすべて完了しています！また明日チャレンジしよう！
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Scripts -->
+  <script src="../js/common.js"></script>
+  <script src="../js/components/daily-mission.js"></script>
+
+</body>
+</html>

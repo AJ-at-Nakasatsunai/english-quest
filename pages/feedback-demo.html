@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Feedback Demo - English Quest</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/common.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <style>
+    .demo-container {
+      max-width: 600px;
+      margin: 40px auto;
+      padding: 20px;
+      text-align: center;
+    }
+    .demo-btn-group {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-top: 32px;
+    }
+    .demo-btn {
+      padding: 16px;
+      font-size: 18px;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="header-left">
+        <a href="../index.html" class="back-btn" aria-label="戻る">←</a>
+        <h1 class="header-logo">Feedback System Demo</h1>
+      </div>
+    </div>
+  </header>
+
+  <main class="demo-container">
+    <h2>フィードバックアニメーションのテスト</h2>
+    <p style="color: var(--text-muted); margin-top: 8px;">各ボタンをクリックして動作と音声を確認してください。</p>
+
+    <div class="demo-btn-group">
+      <button class="btn btn-primary demo-btn" style="background: var(--success);" onclick="FeedbackSystem.show('correct', { points: 15 })">
+        ① 正解 (Correct) アニメーション
+      </button>
+
+      <button class="btn btn-primary demo-btn" style="background: var(--danger);" onclick="FeedbackSystem.show('incorrect')">
+        ② 不正解 (Incorrect) アニメーション
+      </button>
+
+      <button class="btn btn-primary demo-btn" style="background: linear-gradient(135deg, #FFD700 0%, #F59E0B 100%); color: white; border: none;" onclick="FeedbackSystem.show('levelup', { rankName: 'Master' })">
+        ③ レベルアップ (Level Up) アニメーション
+      </button>
+    </div>
+  </main>
+
+  <script src="../js/components/feedback-system.js"></script>
+</body>
+</html>
